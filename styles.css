@@ -1,0 +1,492 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   NEXUS SP500 – Cinematic Dark Trading Terminal
+   Design System: #0D1117 base, #5865F2 accent, #00FF41 buy, #FF3B3B sell
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── ROOT VARIABLES ─────────────────────────────────────────────────────────── */
+:root {
+    --bg-primary:    #0D1117;
+    --bg-secondary:  #161B22;
+    --bg-tertiary:   #1C2333;
+    --bg-card:       #12161F;
+    --bg-elevated:   #1A1F2E;
+    --border-dim:    #21262D;
+    --border-medium: #30363D;
+    --border-accent: #5865F2;
+    --text-primary:  #E6EDF3;
+    --text-secondary:#8B949E;
+    --text-dim:      #484F58;
+    --accent:        #5865F2;
+    --accent-glow:   rgba(88,101,242,0.25);
+    --buy:           #00FF41;
+    --buy-dim:       rgba(0,255,65,0.12);
+    --buy-glow:      rgba(0,255,65,0.3);
+    --sell:          #FF3B3B;
+    --sell-dim:      rgba(255,59,59,0.12);
+    --sell-glow:     rgba(255,59,59,0.3);
+    --neutral:       #F0B232;
+    --neutral-dim:   rgba(240,178,50,0.12);
+    --cyan:          #00D4FF;
+    --purple:        #A855F7;
+    --font-display:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono:     'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+}
+
+/* ── GLOBAL RESETS ──────────────────────────────────────────────────────────── */
+html, body, .stApp {
+    font-family: var(--font-display) !important;
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+.block-container {
+    padding: 0.8rem 1.8rem 2rem 1.8rem !important;
+    max-width: 100% !important;
+}
+
+/* ── SCROLLBAR ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--bg-tertiary); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-medium); }
+
+/* ── HIDE STREAMLIT CHROME ──────────────────────────────────────────────────── */
+#MainMenu, footer, .stDeployButton,
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"] { display: none !important; }
+[data-testid="stHeader"] {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border-bottom: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    pointer-events: none;
+}
+.stApp > header {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    z-index: 0 !important;
+}
+
+/* ── SIDEBAR ────────────────────────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0D1117 0%, #0A0D14 100%) !important;
+    border-right: 1px solid var(--border-dim) !important;
+}
+[data-testid="stSidebar"] .stSlider label,
+[data-testid="stSidebar"] .stNumberInput label {
+    color: var(--text-secondary) !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+}
+
+/* ── CARD SYSTEM ────────────────────────────────────────────────────────────── */
+.nx-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+}
+.nx-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(88,101,242,0.3), transparent);
+}
+.nx-card-buy {
+    background: var(--bg-card);
+    border: 1px solid rgba(0,255,65,0.2);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 40px rgba(0,255,65,0.06), inset 0 1px 0 rgba(0,255,65,0.1);
+}
+.nx-card-sell {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,59,59,0.2);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 40px rgba(255,59,59,0.06), inset 0 1px 0 rgba(255,59,59,0.1);
+}
+.nx-card-neutral {
+    background: var(--bg-card);
+    border: 1px solid rgba(240,178,50,0.2);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 40px rgba(240,178,50,0.06), inset 0 1px 0 rgba(240,178,50,0.1);
+}
+
+/* ── SECTION HEADERS ────────────────────────────────────────────────────────── */
+.nx-section {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 20px 0 10px 0;
+    padding-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.nx-section::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-dim), transparent);
+}
+
+/* ── HEADER BAR ─────────────────────────────────────────────────────────────── */
+.nx-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 6px 0;
+    border-bottom: 1px solid var(--border-dim);
+    margin-bottom: 6px;
+}
+.nx-logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #5865F2, #00D4FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.nx-subtitle {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1px solid var(--border-dim);
+}
+
+/* ── KPI STRIP ──────────────────────────────────────────────────────────────── */
+.nx-kpi-strip {
+    display: flex;
+    gap: 8px;
+    padding: 10px 0 14px 0;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+.nx-kpi-chip {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: fit-content;
+}
+.nx-kpi-label {
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+.nx-kpi-val {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ── MASTER SIGNAL METER ────────────────────────────────────────────────────── */
+.nx-signal-master {
+    text-align: center;
+    padding: 16px;
+}
+.nx-signal-direction {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+.nx-signal-strength {
+    font-family: var(--font-mono);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+}
+.nx-signal-sub {
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+/* ── CONFLUENCE DOTS ────────────────────────────────────────────────────────── */
+.nx-conf-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin: 0 3px;
+    vertical-align: middle;
+}
+.nx-conf-on  { background: var(--buy); box-shadow: 0 0 6px var(--buy-glow); }
+.nx-conf-off { background: var(--border-dim); }
+
+/* ── FACTOR BAR ─────────────────────────────────────────────────────────────── */
+.nx-factor {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 12px 14px;
+    flex: 1;
+    min-width: 130px;
+}
+.nx-factor-label {
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.nx-factor-val {
+    font-family: var(--font-mono);
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 2px 0 6px 0;
+}
+.nx-factor-bar {
+    height: 3px;
+    background: var(--border-dim);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.nx-factor-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s ease;
+}
+
+/* ── MACRO CARD ─────────────────────────────────────────────────────────────── */
+.nx-macro-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 14px;
+    padding: 18px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.nx-macro-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(88,101,242,0.2), transparent);
+}
+.nx-macro-icon {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
+.nx-macro-title {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.nx-macro-value {
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 6px 0;
+}
+.nx-macro-delta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* ── STATUS BADGE ───────────────────────────────────────────────────────────── */
+.nx-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.nx-badge-buy    { background: var(--buy-dim);     color: var(--buy);     }
+.nx-badge-sell   { background: var(--sell-dim);    color: var(--sell);    }
+.nx-badge-neutral{ background: var(--neutral-dim); color: var(--neutral); }
+
+/* ── NEWS FEED ──────────────────────────────────────────────────────────────── */
+.nx-news-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-dim);
+}
+.nx-news-item:last-child { border-bottom: none; }
+.nx-news-title {
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    line-height: 1.4;
+    flex: 1;
+}
+a.nx-news-title {
+    display: block;
+    transition: color 0.15s ease;
+    cursor: pointer;
+}
+a.nx-news-title:hover {
+    color: var(--accent-primary) !important;
+    text-decoration: underline !important;
+}
+.nx-news-source {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+.nx-news-impact {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+
+/* ── SECTOR TILE ────────────────────────────────────────────────────────────── */
+.nx-sector {
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 1px solid var(--border-dim);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: default;
+}
+.nx-sector:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+.nx-sector-sym {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+.nx-sector-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 4px 0;
+}
+.nx-sector-pct {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+.nx-sector-price {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+}
+
+/* ── COUNTDOWN / WIDGET ─────────────────────────────────────────────────────── */
+.nx-widget {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+}
+.nx-widget-label {
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.nx-widget-value {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-top: 4px;
+}
+
+/* ── FOOTER ─────────────────────────────────────────────────────────────────── */
+.nx-footer {
+    text-align: center;
+    padding: 24px 0 8px 0;
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border-dim);
+    margin-top: 24px;
+}
+
+/* ── METRIC OVERRIDES ───────────────────────────────────────────────────────── */
+[data-testid="stMetric"] {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-dim) !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+}
+[data-testid="stMetricLabel"] {
+    color: var(--text-dim) !important;
+    font-size: 0.65rem !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    font-weight: 600 !important;
+}
+[data-testid="stMetricValue"] {
+    font-family: var(--font-mono) !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+}
+
+/* ── EXPANDER ───────────────────────────────────────────────────────────────── */
+.streamlit-expanderHeader {
+    background: var(--bg-secondary) !important;
+    border-radius: 10px !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    font-size: 0.8rem !important;
+}
+
+/* ── DIVIDER ────────────────────────────────────────────────────────────────── */
+hr { border-color: var(--border-dim) !important; opacity: 0.4 !important; }
+
+/* ── DATAFRAME ──────────────────────────────────────────────────────────────── */
+.stDataFrame { border-radius: 12px !important; overflow: hidden !important; }
+
+/* ── ANIMATIONS ─────────────────────────────────────────────────────────────── */
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+.nx-pulse { animation: pulseGlow 2s ease-in-out infinite; }
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.nx-animate { animation: slideUp 0.4s ease-out forwards; }
